@@ -1,0 +1,9 @@
+{
+  "sheet_limits": {
+    "max_attributes": 8,
+    "max_skills": 12,
+    "max_hp": 30,
+    "max_inventory_slots": 10
+  },
+  "master_rigor": "standard"
+}

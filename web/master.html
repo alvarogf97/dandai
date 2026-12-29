@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&amp;AI - Sala del Maestro</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Sala del Maestro</h1>
+        <a href="index.html">Volver al inicio</a>
+    </header>
+    <main id="master-app">
+        <section id="game-controls">
+            <button id="btn-new-game">Nuevo Juego</button>
+            <div id="session-info"></div>
+        </section>
+        <section id="narrative-display">
+            <h2>Narrativa</h2>
+            <div id="narrative-content" class="output-box">Esperando partida...</div>
+        </section>
+        <section id="players-list">
+            <h2>Jugadores Conectados</h2>
+            <ul id="players-ul"></ul>
+        </section>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/sse.js"></script>
+    <script src="js/tts.js"></script>
+    <script src="js/setup.js"></script>
+    <script src="js/master.js"></script>
+</body>
+</html>

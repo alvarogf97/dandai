@@ -1,0 +1,29 @@
+# Binaries
+dandai
+bin/
+
+# Go build artifacts
+*.exe
+*.exe~
+*.test
+*.out
+
+# Go module cache (usually not committed, but some projects do)
+# go.sum  # usually tracked; only unignore if you intentionally don't want it
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (if any future npm work in web/)
+node_modules/
+
+# Config overrides / secrets
+config/local.json
