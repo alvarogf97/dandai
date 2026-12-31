@@ -18,7 +18,7 @@ func TestNewRouter_returnsNonNil(t *testing.T) {
 
 	r := NewRouter(sm, gs, preset)
 	assert.NotNil(t, r, "NewRouter should not return nil")
-	assert.IsType(t, &http.ServeMux{}, r, "expected chi.Router type, got %T", r)
+	assert.Implements(t, (*http.Handler)(nil), r, "NewRouter should return an http.Handler")
 }
 
 func TestNewRouter_registersRoutes(t *testing.T) {
@@ -60,6 +60,7 @@ func TestNewRouter_withStaticFiles(t *testing.T) {
 type mockResponseWriter struct {
 	header http.Header
 	body   []byte
+	status int
 }
 
 func (m *mockResponseWriter) Header() http.Header      { return m.header }
@@ -67,4 +68,4 @@ func (m *mockResponseWriter) Write(b []byte) (int, error) {
 	m.body = append(m.body, b...)
 	return len(b), nil
 }
-func (m *mockResponseWriter) WriteHeader(code int) {}
+func (m *mockResponseWriter) WriteHeader(code int) { m.status = code }

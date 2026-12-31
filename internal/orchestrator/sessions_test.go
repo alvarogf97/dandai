@@ -8,11 +8,12 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestCreateSession_stubReturnsNil(t *testing.T) {
+func TestCreateSession_stubReturnsValidID(t *testing.T) {
 	gs := store.NewGameStore()
 	llmC := llm.NewClient(llm.Config{})
 	m := NewManager(gs, llmC, nil)
 
 	result := m.CreateSession()
-	assert.Nil(t, result, "stub should return nil session")
+	assert.NotNil(t, result, "stub should return a valid session")
+	assert.Equal(t, "stub-session-id", result.ID)
 }
