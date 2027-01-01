@@ -4,13 +4,22 @@ import (
 	"encoding/json"
 	"net/http"
 
+	"dandai/internal/sse"
+
 	"github.com/go-chi/chi/v5"
 )
 
 // setupRoutes registers all API routes on the chi router.
 func setupRoutes(r *chi.Mux, router *Router) {
+	// API routes under /api/...
 	r.Get("/api/sessions", router.listSessions)
 	r.Post("/api/sessions", router.createSession)
+
+	// SSE endpoint per session under /api/sessions/{id}/sse
+	r.Get("/api/sessions/{id}/sse", router.handleSSE)
+
+	// Static files at root — must be registered last to avoid
+	// conflicting with the /api/* routes above.
 	r.Handle("/*", http.FileServer(http.Dir("web")))
 }
 
@@ -38,4 +47,19 @@ func (r *Router) createSession(w http.ResponseWriter, req *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
 	json.NewEncoder(w).Encode(session)
+}
+
+// handleSSE returns the SSE Hub for a given session ID, creating one if needed.
+func (r *Router) handleSSE(w http.ResponseWriter, req *http.Request) {
+	id := chi.URLParam(req, "id")
+
+	r.mu.Lock()
+	hub, exists := r.hubs[id]
+	if !exists {
+		hub = sse.NewHub()
+		r.hubs[id] = hub
+	}
+	r.mu.Unlock()
+
+	hub.HandleSSE(w, req)
 }

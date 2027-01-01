@@ -1,4 +1,4 @@
-package api
+package sse
 
 import (
 	"encoding/json"
@@ -19,14 +19,14 @@ type Event struct {
 
 // Hub manages SSE connections for a game session.
 type Hub struct {
-	mu            sync.RWMutex
-	connections   map[chan Event]bool
-	snapshot      *domain.GameSession
-	generating    bool
+	mu          sync.RWMutex
+	connections map[chan Event]bool
+	snapshot    *domain.GameSession
+	generating  bool
 }
 
-// NewSSEHub creates a new SSE hub with no initial snapshot.
-func NewSSEHub() *Hub {
+// NewHub creates a new SSE hub with no initial snapshot.
+func NewHub() *Hub {
 	return &Hub{
 		connections: make(map[chan Event]bool),
 	}
