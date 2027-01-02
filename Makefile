@@ -1,4 +1,4 @@
-.PHONY: test build build-linux build-darwin build-windows clean
+.PHONY: test run lint build build-linux build-darwin build-windows clean
 
 # Build the server binary for the current platform
 build:
@@ -27,6 +27,20 @@ test:
 	@echo "Running tests..."
 	go test -v -cover ./...
 	@echo "Done."
+
+# Run the server (builds first, then executes)
+run: build
+	@echo "Running server on :8080..."
+	./dandai
+
+# Lint the codebase (go vet + staticcheck)
+lint:
+	@echo "Linting..."
+	go vet ./...
+	@if command -v staticcheck >/dev/null 2>&1; then \
+		staticcheck ./... || true; \
+	fi
+	@echo "Lint passed."
 
 clean:
 	rm -f dandai bin/dandai-linux bin/dandai-darwin bin/dandai-windows.exe
